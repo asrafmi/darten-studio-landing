@@ -14,7 +14,8 @@ export const contact = {
 /** Dipakai untuk metadata, structured data, sitemap, dan manifest. */
 export const site = {
   name: 'Darten',
-  url: `https://${DOMAIN}`,
+  // Domain utama di Vercel memakai www; tanpa www akan redirect.
+  url: `https://www.${DOMAIN}`,
   title: 'Darten | Jasa Pembuatan Website & Aplikasi Web',
   description:
     'Darten, jasa pembuatan website dan aplikasi web di Indonesia: landing page, sistem informasi, dan dashboard. Satu tim, dari desain hingga digunakan.',
