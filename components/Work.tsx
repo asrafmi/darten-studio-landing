@@ -17,7 +17,8 @@ export function Work() {
         </h3>
         <p className="m-0 leading-[1.6] text-[#CFCFCA]">
           <strong className="text-white">SIPD, Kementerian Dalam Negeri (2025).</strong>&nbsp;Membangun peta sebaran
-          program nasional dan dashboard pemantauan kebijakan yang digunakan di lebih dari 500 pemerintah daerah.
+          program nasional dan dashboard pemantauan kebijakan, serta merilis aplikasi helpdesk SIPD. Semuanya digunakan
+          di lebih dari 500 pemerintah daerah.
         </p>
       </div>
     </section>

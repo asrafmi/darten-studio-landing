@@ -1,6 +1,7 @@
 /** Semua teks, tautan, dan data halaman. Ubah konten cukup di file ini. */
 
 const DOMAIN = 'dartenstudio.com';
+const PREVIOUS_OFFICE_NOTE = 'Kami kerjakan di kantor sebelumnya.';
 const WHATSAPP_NUMBER = '6282245101283';
 const WHATSAPP_MESSAGE = 'Halo Darten, saya ingin ngobrol soal proyek.';
 
@@ -42,6 +43,8 @@ export type Project = {
   name: string;
   category: string;
   paragraphs: string[];
+  /** Keterangan konteks proyek, misalnya dikerjakan sebelum Darten */
+  note?: string;
   caseStudyUrl: string;
   projectUrl: string;
   image: { src: string; alt: string; width: number; height: number };
@@ -54,6 +57,7 @@ export const projects: Project[] = [
   {
     name: 'Satria Muda Indonesia',
     category: 'Platform organisasi pencak silat',
+    note: PREVIOUS_OFFICE_NOTE,
     paragraphs: [
       'Satria Muda Indonesia memerlukan sistem sendiri untuk mengelola kegiatan dan pertandingannya. Kami membangun website, dashboard, pengelolaan konten, dan penilaian digital secara real time dalam satu platform.',
       'Penilaian digitalnya diuji bertahap bersama wasit dan pengurus, lalu digunakan di pertandingan. Dikerjakan selama tujuh bulan, Februari hingga September 2026.',
@@ -72,6 +76,7 @@ export const projects: Project[] = [
   {
     name: 'Hemdal',
     category: 'Pemantauan media dan sentimen publik',
+    note: PREVIOUS_OFFICE_NOTE,
     paragraphs: [
       'Percakapan publik sulit diikuti jika dipantau satu per satu. Hemdal mengumpulkannya dari media sosial dan berita, membaca sentimennya, lalu memberi peringatan saat terjadi lonjakan.',
     ],
@@ -142,12 +147,18 @@ export const featuredTestimonial = {
 
 export const testimonials = [
   {
-    quote: 'Berhasil memberikan solusi yang jauh lebih mudah diakses dan ramah pengguna',
+    quote:
+      'Selama bekerja di kemendagri, asraf menunjukkan kinerja yang bagus. sampai dia kami sebut programmer tambal ban, karena dia bisa live coding feedback dari kami secara langsung dan kami tak perlu menunggu lama.',
     by: 'Yanuar, Kementerian Dalam Negeri',
   },
   {
-    quote: 'Dia adalah seorang desainer produk yang bijaksana dan sangat terampil.',
-    by: 'Redho Yurizal, Lead Product Design Telkom',
+    quote: 'Asraf kami beri award "Highest Achiever Employee 2025" karena kinerjanya yang outstanding.',
+    by: 'Echa Pangersa, CEO STK',
+  },
+  {
+    quote:
+      'Rizki mendapatkan award "Most Versatile Player 2025" karena inisiatifnya untuk mengerjakan tanggung jawab yang melebihi scopenya.',
+    by: 'Echa Pangersa, CEO STK',
   },
 ];
 

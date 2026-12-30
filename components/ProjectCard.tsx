@@ -12,7 +12,7 @@ const FRAME = {
 };
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const { name, category, paragraphs, image, fit, background, caseStudyUrl, projectUrl } = project;
+  const { name, category, paragraphs, note, image, fit, background, caseStudyUrl, projectUrl } = project;
   return (
     <article
       className="sticky grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] overflow-hidden rounded-[clamp(24px,2.8vw,40px)] bg-white shadow-[0_-1px_0_#D6D6D0,0_-18px_50px_-30px_rgba(0,0,0,.35)] max-desk:relative max-desk:!top-0 max-desk:grid-cols-[minmax(0,1fr)]"
@@ -41,6 +41,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             {text}
           </p>
         ))}
+        {note && <p className="m-0 text-[15px] text-muted">{note}</p>}
         <div className="mt-auto flex flex-wrap gap-[10px] pt-5">
           <PillButton href={caseStudyUrl} external aria-label={`Lihat Case Study ${name}, buka tab baru`}>
             Lihat Case Study
