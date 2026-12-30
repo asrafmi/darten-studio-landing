@@ -15,7 +15,7 @@ export function Hero() {
         </h1>
         <div className="my-[clamp(28px,3.2vw,46px)] flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
           <p className="m-0 max-w-[420px] font-display text-[19px] leading-[1.3] font-medium tracking-[-0.02em]">
-            Darten merancang dan membangun website serta aplikasi web.{' '}
+            Darten melayani pembuatan website dan aplikasi web.{' '}
             <span className="text-dim">Satu tim, dari rancangan pertama hingga digunakan.</span>
           </p>
           <div className="flex flex-wrap gap-[10px]">

@@ -1,12 +1,33 @@
 /** Semua teks, tautan, dan data halaman. Ubah konten cukup di file ini. */
 
+const DOMAIN = 'dartenstudio.com';
 const WHATSAPP_NUMBER = '6282245101283';
 const WHATSAPP_MESSAGE = 'Halo Darten, saya ingin ngobrol soal proyek.';
 
 export const contact = {
   whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
   phone: '+62 822-4510-1283',
-  domain: 'dartenstudio.com',
+  domain: DOMAIN,
+};
+
+/** Dipakai untuk metadata, structured data, sitemap, dan manifest. */
+export const site = {
+  name: 'Darten',
+  url: `https://${DOMAIN}`,
+  title: 'Darten | Jasa Pembuatan Website & Aplikasi Web',
+  description:
+    'Darten, jasa pembuatan website dan aplikasi web di Indonesia: landing page, sistem informasi, dan dashboard. Satu tim, dari desain hingga digunakan.',
+  keywords: [
+    'jasa pembuatan website',
+    'jasa pembuatan aplikasi web',
+    'jasa pembuatan landing page',
+    'jasa pembuatan sistem informasi',
+    'jasa website company profile',
+    'jasa desain UI/UX',
+    'software house Indonesia',
+    'dashboard',
+    'Darten',
+  ],
 };
 
 export const navLinks = [
@@ -91,12 +112,15 @@ export const projects: Project[] = [
 export const services = [
   {
     title: 'Desain produk',
-    text: 'Kami mempelajari pengguna Anda, lalu merancang alur dan tampilan yang diuji sebelum dibangun.',
+    text: 'Desain UI/UX: kami mempelajari pengguna Anda, lalu merancang alur dan tampilan yang diuji sebelum dibangun.',
   },
-  { title: 'Website dan landing page', text: 'Halaman yang cepat, nyaman dibaca di ponsel, dan mudah ditemukan.' },
+  {
+    title: 'Website dan landing page',
+    text: 'Company profile dan landing page yang cepat, nyaman dibaca di ponsel, dan mudah ditemukan.',
+  },
   {
     title: 'Aplikasi web',
-    text: 'Dashboard, sistem internal, dan pendaftaran online yang mengikuti cara kerja tim Anda.',
+    text: 'Sistem informasi, dashboard, dan pendaftaran online yang mengikuti cara kerja tim Anda.',
   },
   {
     title: 'Peluncuran dan perawatan',
@@ -150,7 +174,12 @@ export const team = [
 
 export const faqs = [
   {
-    question: 'Berapa biayanya?',
+    question: 'Jasa apa saja yang dikerjakan Darten?',
+    answer:
+      'Desain UI/UX, pembuatan website company profile dan landing page, pembuatan aplikasi web seperti sistem informasi dan dashboard, serta peluncuran dan perawatannya.',
+  },
+  {
+    question: 'Berapa biaya pembuatan website atau aplikasi web?',
     answer:
       'Biaya mengikuti cakupan pekerjaan. Setelah percakapan pertama, Anda menerima rincian fitur beserta pilihan harganya.',
   },
