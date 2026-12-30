@@ -6,7 +6,7 @@ const WHATSAPP_MESSAGE = 'Halo Darten, saya ingin ngobrol soal proyek.';
 export const contact = {
   whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
   phone: '+62 822-4510-1283',
-  domain: 'dartenstudio.id',
+  domain: 'dartenstudio.com',
 };
 
 export const navLinks = [
@@ -39,18 +39,31 @@ export const projects: Project[] = [
     ],
     caseStudyUrl: 'https://portfolio-rahardipoetra.framer.website/projects/3-judges-one-verdict-zero-internet',
     projectUrl: 'https://satriamudaindonesia.com',
-    image: { src: '/images/satria-muda.jpg', alt: 'Poster sistem penilaian PPS Satria Muda Indonesia, dengan tiga tablet yang menampilkan layar kontrol skor pertandingan', width: 2000, height: 1500 },
+    image: {
+      src: '/images/satria-muda.jpg',
+      alt: 'Poster sistem penilaian PPS Satria Muda Indonesia, dengan tiga tablet yang menampilkan layar kontrol skor pertandingan',
+      width: 2000,
+      height: 1500,
+    },
     fit: 'contain',
     background: '#DA0113',
   },
   {
     name: 'Hemdal',
     category: 'Pemantauan media dan sentimen publik',
-    paragraphs: ['Percakapan publik sulit diikuti jika dipantau satu per satu. Hemdal mengumpulkannya dari media sosial dan berita, membaca sentimennya, lalu memberi peringatan saat terjadi lonjakan.'],
+    paragraphs: [
+      'Percakapan publik sulit diikuti jika dipantau satu per satu. Hemdal mengumpulkannya dari media sosial dan berita, membaca sentimennya, lalu memberi peringatan saat terjadi lonjakan.',
+    ],
     // Titik di akhir URL memang bagian dari slug. Tanpa titik, halamannya error.
-    caseStudyUrl: 'https://portfolio-rahardipoetra.framer.website/projects/hemdal-%E2%80%93-ai-powered-public-sentiment-crisis-management-platform.',
+    caseStudyUrl:
+      'https://portfolio-rahardipoetra.framer.website/projects/hemdal-%E2%80%93-ai-powered-public-sentiment-crisis-management-platform.',
     projectUrl: 'https://www.hemdal.id',
-    image: { src: '/images/hemdal.webp', alt: 'Tampilan website Hemdal dengan dashboard pemantauan sentimen dan daftar fitur', width: 800, height: 600 },
+    image: {
+      src: '/images/hemdal.webp',
+      alt: 'Tampilan website Hemdal dengan dashboard pemantauan sentimen dan daftar fitur',
+      width: 800,
+      height: 600,
+    },
     fit: 'cover',
     background: '#000000',
   },
@@ -64,17 +77,31 @@ export const projects: Project[] = [
     caseStudyUrl: 'https://portfolio-rahardipoetra.framer.website/projects/stop-chasing-hr',
     // TODO: halaman ini belum bisa diakses publik. Cek sebelum rilis.
     projectUrl: 'https://github.com/asrafmi/hris-app',
-    image: { src: '/images/swift-hris.webp', alt: 'Halaman utama website Swift, platform HRIS untuk absensi, cuti, reimbursement, dan penggajian', width: 1700, height: 1071 },
+    image: {
+      src: '/images/swift-hris.webp',
+      alt: 'Halaman utama website Swift, platform HRIS untuk absensi, cuti, reimbursement, dan penggajian',
+      width: 1700,
+      height: 1071,
+    },
     fit: 'framed',
     background: '#DCDCD6',
   },
 ];
 
 export const services = [
-  { title: 'Desain produk', text: 'Kami mempelajari pengguna Anda, lalu merancang alur dan tampilan yang diuji sebelum dibangun.' },
+  {
+    title: 'Desain produk',
+    text: 'Kami mempelajari pengguna Anda, lalu merancang alur dan tampilan yang diuji sebelum dibangun.',
+  },
   { title: 'Website dan landing page', text: 'Halaman yang cepat, nyaman dibaca di ponsel, dan mudah ditemukan.' },
-  { title: 'Aplikasi web', text: 'Dashboard, sistem internal, dan pendaftaran online yang mengikuti cara kerja tim Anda.' },
-  { title: 'Peluncuran dan perawatan', text: 'Kami mengurus server, pembaruan, dan perbaikan agar sistem Anda tetap berjalan.' },
+  {
+    title: 'Aplikasi web',
+    text: 'Dashboard, sistem internal, dan pendaftaran online yang mengikuti cara kerja tim Anda.',
+  },
+  {
+    title: 'Peluncuran dan perawatan',
+    text: 'Kami mengurus server, pembaruan, dan perbaikan agar sistem Anda tetap berjalan.',
+  },
 ];
 
 export const steps = [
@@ -84,11 +111,20 @@ export const steps = [
   { title: 'Mendampingi', text: 'Kami membantu peluncuran dan perawatan setelahnya.' },
 ];
 
-export const featuredTestimonial = { quote: 'Mereka memiliki ownership yang luar biasa terhadap produk.', by: 'Echa Pangersa, CEO STK' };
+export const featuredTestimonial = {
+  quote: 'Mereka memiliki ownership yang luar biasa terhadap produk.',
+  by: 'Echa Pangersa, CEO STK',
+};
 
 export const testimonials = [
-  { quote: 'Berhasil memberikan solusi yang jauh lebih mudah diakses dan ramah pengguna', by: 'Yanuar, Kementerian Dalam Negeri' },
-  { quote: 'Dia adalah seorang desainer produk yang bijaksana dan sangat terampil.', by: 'Redho Yurizal, Lead Product Design Telkom' },
+  {
+    quote: 'Berhasil memberikan solusi yang jauh lebih mudah diakses dan ramah pengguna',
+    by: 'Yanuar, Kementerian Dalam Negeri',
+  },
+  {
+    quote: 'Dia adalah seorang desainer produk yang bijaksana dan sangat terampil.',
+    by: 'Redho Yurizal, Lead Product Design Telkom',
+  },
 ];
 
 export const team = [
@@ -113,8 +149,22 @@ export const team = [
 ];
 
 export const faqs = [
-  { question: 'Berapa biayanya?', answer: 'Biaya mengikuti cakupan pekerjaan. Setelah percakapan pertama, Anda menerima rincian fitur beserta pilihan harganya.' },
-  { question: 'Berapa lama pengerjaannya?', answer: 'Tergantung cakupan pekerjaan, bisa dalam hitungan minggu hingga beberapa bulan. Perkiraan jadwalnya kami berikan setelah cakupan disepakati.' },
-  { question: 'Bagaimana jika ada kendala setelah peluncuran?', answer: 'Masa garansi dan biaya perawatan tertulis dalam kesepakatan sebelum pekerjaan dimulai.' },
-  { question: 'Bisakah dimulai dari skala kecil?', answer: 'Bisa. Kami sarankan memulai dari satu proses yang paling penting, lalu mengembangkannya secara bertahap.' },
+  {
+    question: 'Berapa biayanya?',
+    answer:
+      'Biaya mengikuti cakupan pekerjaan. Setelah percakapan pertama, Anda menerima rincian fitur beserta pilihan harganya.',
+  },
+  {
+    question: 'Berapa lama pengerjaannya?',
+    answer:
+      'Tergantung cakupan pekerjaan, bisa dalam hitungan minggu hingga beberapa bulan. Perkiraan jadwalnya kami berikan setelah cakupan disepakati.',
+  },
+  {
+    question: 'Bagaimana jika ada kendala setelah peluncuran?',
+    answer: 'Masa garansi dan biaya perawatan tertulis dalam kesepakatan sebelum pekerjaan dimulai.',
+  },
+  {
+    question: 'Bisakah dimulai dari skala kecil?',
+    answer: 'Bisa. Kami sarankan memulai dari satu proses yang paling penting, lalu mengembangkannya secara bertahap.',
+  },
 ];

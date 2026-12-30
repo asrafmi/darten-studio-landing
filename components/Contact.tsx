@@ -6,7 +6,12 @@ export function Contact() {
     <section id="kontak" className="px-[clamp(8px,1.2vw,16px)] pt-[clamp(84px,10vw,150px)] pb-[clamp(8px,1.2vw,16px)]">
       <div className="dots rounded-[clamp(28px,3.4vw,48px)] bg-ink px-[clamp(16px,3vw,44px)] py-[clamp(28px,4vw,56px)] text-white">
         <div className="relative">
-          <h2 data-led="" className="m-0 font-display text-[clamp(50px,9.7vw,150px)] leading-[1.02] font-semibold tracking-[-0.03em]">Mulai dari proses yang paling membebani.</h2>
+          <h2
+            data-led=""
+            className="m-0 font-display text-[clamp(50px,9.7vw,150px)] leading-[1.02] font-semibold tracking-[-0.03em]"
+          >
+            Mulai dari proses yang paling membebani.
+          </h2>
           <canvas data-c="led" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
         </div>
         <div className="mt-[clamp(36px,5vw,72px)] flex flex-wrap items-end justify-between gap-x-12 gap-y-7">
@@ -14,7 +19,9 @@ export function Contact() {
             <p className="m-0 font-display text-[20px] leading-[1.3] font-medium tracking-[-0.02em]">
               Percakapan pertama gratis, <span className="text-dim">tanpa kewajiban melanjutkan.</span>
             </p>
-            <PillButton href={contact.whatsappUrl} external>Mulai percakapan</PillButton>
+            <PillButton href={contact.whatsappUrl} external>
+              Mulai percakapan
+            </PillButton>
           </div>
           <div className="leading-[1.7] text-soft">
             {contact.phone}

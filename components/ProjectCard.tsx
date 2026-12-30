@@ -5,7 +5,10 @@ import { PillButton } from './PillButton';
 const FRAME = {
   contain: { box: '', img: 'absolute inset-0 h-full w-full object-contain object-[50%_100%]' },
   cover: { box: '', img: 'absolute inset-0 h-full w-full object-cover' },
-  framed: { box: 'flex items-center justify-center p-[clamp(14px,2.4vw,34px)]', img: 'h-auto w-full rounded-[clamp(10px,1.4vw,20px)]' },
+  framed: {
+    box: 'flex items-center justify-center p-[clamp(14px,2.4vw,34px)]',
+    img: 'h-auto w-full rounded-[clamp(10px,1.4vw,20px)]',
+  },
 };
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -17,19 +20,34 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     >
       <div className="relative">
         <div className={`relative box-border aspect-[4/3] h-full w-full ${FRAME[fit].box}`} style={{ background }}>
-          <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 860px) 100vw, 60vw" className={`block ${FRAME[fit].img}`} />
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes="(max-width: 860px) 100vw, 60vw"
+            className={`block ${FRAME[fit].img}`}
+          />
         </div>
         <canvas data-c="cover" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
       </div>
       <div className="flex flex-col gap-4 p-[clamp(24px,3vw,44px)]">
         <div className="text-[15px] font-medium text-muted">{category}</div>
-        <h3 className="m-0 font-display text-[clamp(32px,3.3vw,48px)] leading-[.98] font-semibold tracking-[-0.05em]">{name}</h3>
+        <h3 className="m-0 font-display text-[clamp(32px,3.3vw,48px)] leading-[.98] font-semibold tracking-[-0.05em]">
+          {name}
+        </h3>
         {paragraphs.map((text) => (
-          <p key={text} className="m-0 leading-[1.55] text-body">{text}</p>
+          <p key={text} className="m-0 leading-[1.55] text-body">
+            {text}
+          </p>
         ))}
         <div className="mt-auto flex flex-wrap gap-[10px] pt-5">
-          <PillButton href={caseStudyUrl} external aria-label={`Lihat Case Study ${name}, buka tab baru`}>Lihat Case Study</PillButton>
-          <PillButton href={projectUrl} external variant="paper" aria-label={`Lihat Proyek ${name}, buka tab baru`}>Lihat Proyek</PillButton>
+          <PillButton href={caseStudyUrl} external aria-label={`Lihat Case Study ${name}, buka tab baru`}>
+            Lihat Case Study
+          </PillButton>
+          <PillButton href={projectUrl} external variant="paper" aria-label={`Lihat Proyek ${name}, buka tab baru`}>
+            Lihat Proyek
+          </PillButton>
         </div>
       </div>
     </article>

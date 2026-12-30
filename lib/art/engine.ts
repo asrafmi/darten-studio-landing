@@ -27,7 +27,16 @@ type Item = {
   bl?: HTMLCanvasElement;
   pts?: [number, number, number, number][];
 };
-type Draw = (o: Item, w: number, h: number, t: number, still: boolean, vh: number, small: boolean, fresh: boolean) => boolean;
+type Draw = (
+  o: Item,
+  w: number,
+  h: number,
+  t: number,
+  still: boolean,
+  vh: number,
+  small: boolean,
+  fresh: boolean,
+) => boolean;
 
 /**
  * Menggerakkan semua efek titik/piksel di halaman.
@@ -81,9 +90,21 @@ export class ArtEngine {
       },
     );
     this.its = [...this.root.querySelectorAll<HTMLCanvasElement>('canvas[data-c]')]
-      .map((el) => ({ el, k: el.dataset.c!, i: +(el.dataset.i || 0), on: false, g: el.getContext('2d')!, n: 0, m: 0, s: 0 }))
+      .map((el) => ({
+        el,
+        k: el.dataset.c!,
+        i: +(el.dataset.i || 0),
+        on: false,
+        g: el.getContext('2d')!,
+        n: 0,
+        m: 0,
+        s: 0,
+      }))
       .filter((o) => o.g);
-    this.texts = [...this.root.querySelectorAll<HTMLElement>('[data-scrub]')].map((el) => ({ el, c: getComputedStyle(el).color }));
+    this.texts = [...this.root.querySelectorAll<HTMLElement>('[data-scrub]')].map((el) => ({
+      el,
+      c: getComputedStyle(el).color,
+    }));
     this.led = this.root.querySelector<HTMLElement>('[data-led]');
     document.addEventListener('scroll', this.scroll, true);
     window.addEventListener('resize', this.scroll);
@@ -218,7 +239,12 @@ export class ArtEngine {
       const p = still ? 1 : c01((vh * 0.86 - r.top) / (r.height + vh * 0.3));
       if (p >= 1) this.clean(el);
       else if (r.top < window.innerHeight + 200)
-        this.ink(el, c === 'rgb(11, 11, 11)' ? '#0B0B0B' : '#FFFFFF', c === 'rgb(11, 11, 11)' ? '#BDBDB8' : '#4A4A48', p);
+        this.ink(
+          el,
+          c === 'rgb(11, 11, 11)' ? '#0B0B0B' : '#FFFFFF',
+          c === 'rgb(11, 11, 11)' ? '#BDBDB8' : '#4A4A48',
+          p,
+        );
       if (p >= 1 && c !== 'rgb(11, 11, 11)') el.style.color = '#FFFFFF';
     });
     let more = false;
@@ -316,7 +342,7 @@ export class ArtEngine {
       if (this.three) {
         try {
           this.rb = createRibbons(this.three);
-        } catch (e) {
+        } catch {
           this.rbx = true;
         }
       } else if (t - (o.t0 || t) > 12000) this.rbx = true;
@@ -369,7 +395,7 @@ export class ArtEngine {
     if (src && f > 0) {
       try {
         B = this.grid(o, src, W, H);
-      } catch (e) {}
+      } catch {}
     }
     if (!B) f = 0;
     const s = o.s,
@@ -399,10 +425,10 @@ export class ArtEngine {
           }
           const lum = (cr * 0.3 + cg * 0.59 + cb * 0.11) / 255,
             top = e > 0.5 ? Math.max(cr, cg, cb) / 255 : lum;
-          let z = s * (0.16 + 0.74 * Math.sqrt(top)),
-            X = x * s + s / 2,
-            Y = y * s + s / 2,
-            sq = e;
+          let z = s * (0.16 + 0.74 * Math.sqrt(top));
+          const X = x * s + s / 2,
+            Y = y * s + s / 2;
+          let sq = e;
           if (near > 0.05) z *= 1 - near * 0.45;
           if (hot > 0) {
             const dx = X - mx,
@@ -446,7 +472,14 @@ export class ArtEngine {
     for (let y = 0; y < m; y++)
       for (let x = 0; x <= n; x++) {
         const v = c01((y + 1) / (m - 1) + (rnd(x, y) - 0.5) * 0.28);
-        cell(g, x * s + s / 2, y * s + s / 2, (s + 0.6) * Math.pow(v, 0.8), (s + 0.6) * Math.pow(v, 0.8), sm4(v * 1.5 - 0.4));
+        cell(
+          g,
+          x * s + s / 2,
+          y * s + s / 2,
+          (s + 0.6) * Math.pow(v, 0.8),
+          (s + 0.6) * Math.pow(v, 0.8),
+          sm4(v * 1.5 - 0.4),
+        );
       }
     o.done = true;
     return false;
@@ -587,8 +620,8 @@ export class ArtEngine {
     o.pts!.forEach(([x, y, a, q]) => {
       const e = sm4(p * 1.3 - (x / w) * 0.8 - q * 0.3);
       if (e <= 0) return;
-      let z = s * 0.92 * a * e,
-        c = e < 0.85 && q > 0.4 ? CO4 : '#F4F4F1';
+      const z = s * 0.92 * a * e;
+      let c = e < 0.85 && q > 0.4 ? CO4 : '#F4F4F1';
       const dd = Math.hypot(x - mx, y - my);
       if (hot > 0 && dd < 90 && 1 - dd / 90 > 0.35 * (2 - hot)) c = CO4;
       g.fillStyle = c;

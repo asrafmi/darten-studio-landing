@@ -7,10 +7,20 @@ export function Services() {
       <SectionHeading title="Layanan." subtitle="Satu tim untuk seluruh prosesnya." />
       <div className="grid grid-cols-4 gap-3 max-desk:grid-cols-[minmax(0,1fr)]">
         {services.map((service, i) => (
-          <div key={service.title} className="flex flex-col gap-[22px] rounded-[32px] bg-white p-5 max-desk:grid max-desk:grid-cols-[104px_minmax(0,1fr)] max-desk:items-center max-desk:gap-[18px]">
-            <canvas data-c="glyph" data-i={i} aria-hidden="true" className="block aspect-square w-full rounded-[20px] bg-ink" />
+          <div
+            key={service.title}
+            className="flex flex-col gap-[22px] rounded-[32px] bg-white p-5 max-desk:grid max-desk:grid-cols-[104px_minmax(0,1fr)] max-desk:items-center max-desk:gap-[18px]"
+          >
+            <canvas
+              data-c="glyph"
+              data-i={i}
+              aria-hidden="true"
+              className="block aspect-square w-full rounded-[20px] bg-ink"
+            />
             <div>
-              <h3 className="mt-0 mb-2 font-display text-[25px] leading-[1.05] font-semibold tracking-[-0.04em]">{service.title}</h3>
+              <h3 className="mt-0 mb-2 font-display text-[25px] leading-[1.05] font-semibold tracking-[-0.04em]">
+                {service.title}
+              </h3>
               <p className="m-0 leading-[1.5] text-muted">{service.text}</p>
             </div>
           </div>

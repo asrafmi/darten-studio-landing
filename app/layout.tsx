@@ -5,10 +5,11 @@ import '@fontsource-variable/inter-tight';
 import './globals.css';
 
 const title = 'Darten | Website dan aplikasi web';
-const description = 'Darten merancang dan membangun website serta aplikasi web. Satu tim, dari rancangan pertama hingga digunakan.';
+const description =
+  'Darten merancang dan membangun website serta aplikasi web. Satu tim, dari rancangan pertama hingga digunakan.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dartenstudio.id'),
+  metadataBase: new URL('https://dartenstudio.com'),
   title,
   description,
   openGraph: { title, description, locale: 'id_ID', type: 'website' },

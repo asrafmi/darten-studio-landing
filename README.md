@@ -7,11 +7,15 @@ Landing page studio Darten. Next.js (App Router), TypeScript, Tailwind CSS v4, T
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm run lint
+npm run format:check
 npm run typecheck
 npm run build
 ```
 
-Butuh Node.js 20.9 atau lebih baru.
+Butuh Node.js 20.9 atau lebih baru. Untuk `npm run lint` (ESLint 10) butuh 20.19, 22.13, atau 24 ke atas.
+
+Aturan penulisan kode ada di [docs/coding-conventions.md](docs/coding-conventions.md).
 
 ## Struktur
 
@@ -32,5 +36,5 @@ Push ke GitHub, lalu import repo di vercel.com. Tidak perlu environment variable
 ## Sebelum rilis
 
 - [ ] Tautan "Lihat Proyek" SWIFT HRIS bisa diakses publik
-- [ ] Domain `dartenstudio.id` sudah dimiliki dan diarahkan ke Vercel
+- [ ] Domain `dartenstudio.com` sudah dimiliki dan diarahkan ke Vercel
 - [ ] Testimoni sudah disetujui sesuai kata-kata pemberinya
