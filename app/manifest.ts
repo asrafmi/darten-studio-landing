@@ -1,11 +1,13 @@
 import type { MetadataRoute } from 'next';
-import { site } from '@/lib/content';
+import { content, site } from '@/lib/content';
+import { defaultLocale } from '@/lib/i18n';
 
 export default function manifest(): MetadataRoute.Manifest {
+  const { title, description } = content[defaultLocale].meta;
   return {
-    name: site.title,
+    name: title,
     short_name: site.name,
-    description: site.description,
+    description,
     lang: 'id',
     start_url: '/',
     display: 'browser',

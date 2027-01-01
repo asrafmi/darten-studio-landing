@@ -21,7 +21,7 @@ Aturan penulisan kode ada di [docs/coding-conventions.md](docs/coding-convention
 
 | Lokasi | Isi |
 |---|---|
-| `lib/content.ts` | Semua teks, tautan, nomor WhatsApp, dan data proyek |
+| `lib/content/` | Teks per bahasa (`id.ts`, `en.ts`), tautan, nomor WhatsApp, dan data proyek |
 | `components/` | Satu komponen per bagian halaman |
 | `lib/art/` | Animasi canvas dan pita kaca 3D |
 | `public/images/` | Foto dan sampul proyek |

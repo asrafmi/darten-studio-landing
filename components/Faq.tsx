@@ -1,13 +1,15 @@
-import { faqs } from '@/lib/content';
+import { content } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
 import { PixelIcon } from './PixelIcon';
 import { SectionHeading } from './SectionHeading';
 
-export function Faq() {
+export function Faq({ locale }: { locale: Locale }) {
+  const { faq: t } = content[locale];
   return (
     <section id="faq" className="mx-auto max-w-[1344px] px-[clamp(16px,3.4vw,48px)] pt-[clamp(84px,10vw,150px)]">
-      <SectionHeading title="Pertanyaan umum." subtitle="Sebelum bekerja sama." />
+      <SectionHeading {...t.heading} />
       <div className="flex flex-col gap-[10px]">
-        {faqs.map((faq) => (
+        {t.items.map((faq) => (
           <details key={faq.question} className="rounded-[30px] bg-[#E0E0DB] pr-[14px] pl-7">
             <summary className="flex min-h-[78px] items-center justify-between gap-[18px] font-display text-[21px] leading-[1.2] font-semibold tracking-[-0.03em]">
               {faq.question}

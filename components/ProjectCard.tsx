@@ -11,8 +11,14 @@ const FRAME = {
   },
 };
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const { name, category, paragraphs, note, image, fit, background, caseStudyUrl, projectUrl } = project;
+type Props = {
+  project: Project;
+  index: number;
+  labels: { caseStudy: string; viewProject: string; newTab: string };
+};
+
+export function ProjectCard({ project, index, labels }: Props) {
+  const { name, category, paragraphs, note, image, imageAlt, fit, background, caseStudyUrl, projectUrl } = project;
   return (
     <article
       className="sticky grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] overflow-hidden rounded-[clamp(24px,2.8vw,40px)] bg-white shadow-[0_-1px_0_#D6D6D0,0_-18px_50px_-30px_rgba(0,0,0,.35)] max-desk:relative max-desk:!top-0 max-desk:grid-cols-[minmax(0,1fr)]"
@@ -22,7 +28,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         <div className={`relative box-border aspect-[4/3] h-full w-full ${FRAME[fit].box}`} style={{ background }}>
           <Image
             src={image.src}
-            alt={image.alt}
+            alt={imageAlt}
             width={image.width}
             height={image.height}
             sizes="(max-width: 860px) 100vw, 60vw"
@@ -43,11 +49,16 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         ))}
         {note && <p className="m-0 text-[15px] text-muted">{note}</p>}
         <div className="mt-auto flex flex-wrap gap-[10px] pt-5">
-          <PillButton href={caseStudyUrl} external aria-label={`Lihat Case Study ${name}, buka tab baru`}>
-            Lihat Case Study
+          <PillButton href={caseStudyUrl} external aria-label={`${labels.caseStudy} ${name}, ${labels.newTab}`}>
+            {labels.caseStudy}
           </PillButton>
-          <PillButton href={projectUrl} external variant="paper" aria-label={`Lihat Proyek ${name}, buka tab baru`}>
-            Lihat Proyek
+          <PillButton
+            href={projectUrl}
+            external
+            variant="paper"
+            aria-label={`${labels.viewProject} ${name}, ${labels.newTab}`}
+          >
+            {labels.viewProject}
           </PillButton>
         </div>
       </div>

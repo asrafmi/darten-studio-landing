@@ -27,7 +27,7 @@ Format kode (kutip tunggal, titik koma, lebar 120) diatur Prettier. Jangan diper
 
 ### DRY (Don't Repeat Yourself)
 
-- Satu pengetahuan punya satu sumber. Nomor WhatsApp, tautan, dan data proyek hanya ditulis di `lib/content.ts`.
+- Satu pengetahuan punya satu sumber. Nomor WhatsApp, tautan, dan data proyek hanya ditulis di `lib/content/shared.ts`.
 - Pola UI yang berulang dijadikan komponen (`PillButton`, `SectionHeading`).
 - Jangan terburu-buru. Kode yang mirip belum tentu sama maknanya. Abstraksikan setelah pola muncul sekitar tiga kali (*rule of three*).
 
@@ -41,7 +41,7 @@ Format kode (kutip tunggal, titik koma, lebar 120) diatur Prettier. Jangan diper
 - Satu fungsi atau komponen mengerjakan satu hal.
 - *Early return* lebih baik daripada `if` bersarang.
 - Angka atau string yang maknanya tidak jelas diberi nama (`WHATSAPP_NUMBER`).
-- Komentar menjelaskan **kenapa**, bukan **apa**. Contoh yang baik ada di `lib/content.ts`: kenapa URL Hemdal diakhiri titik.
+- Komentar menjelaskan **kenapa**, bukan **apa**. Contoh yang baik ada di `lib/content/shared.ts`: kenapa URL Hemdal diakhiri titik.
 - `TODO` menyebut apa yang harus dilakukan.
 
 ## 3. Struktur dan penamaan
@@ -50,14 +50,15 @@ Format kode (kutip tunggal, titik koma, lebar 120) diatur Prettier. Jangan diper
 |---|---|
 | `app/` | Route, layout, metadata, CSS global |
 | `components/` | Komponen UI, satu per file |
-| `lib/content.ts` | Konten dan data halaman |
+| `lib/content/` | Konten per bahasa (`id.ts`, `en.ts`) dan data bersama (`shared.ts`) |
+| `lib/i18n.ts` | Daftar bahasa dan path-nya |
 | `lib/art/` | Logika canvas dan Three.js, tanpa React |
 | `public/images/` | Gambar |
 
 | Jenis | Format | Contoh |
 |---|---|---|
 | File komponen | `PascalCase.tsx` | `ProjectCard.tsx` |
-| File non-komponen | `kebab-case.ts` atau satu kata | `content.ts` |
+| File non-komponen | `kebab-case.ts` atau satu kata | `metadata.ts` |
 | Komponen, type | `PascalCase` | `ProjectCard`, `Project` |
 | Variabel, fungsi | `camelCase` | `navLinks` |
 | Konstanta tingkat modul | `UPPER_SNAKE_CASE` | `VARIANTS` |
@@ -66,6 +67,12 @@ Format kode (kutip tunggal, titik koma, lebar 120) diatur Prettier. Jangan diper
 Nama di kode memakai bahasa Inggris. Teks untuk pengguna dan komentar memakai bahasa Indonesia.
 
 Impor lintas folder memakai alias `@/`, impor sefolder memakai `./`.
+
+## Multi bahasa
+
+- Indonesia (default) ada di `/`, Inggris US di `/en`. Masing-masing punya root layout di route group `app/(id)` dan `app/(en)`.
+- Teks untuk pengguna tidak ditulis langsung di komponen. Tambahkan ke tipe `Content`, lalu isi di `id.ts` dan `en.ts`.
+- Komponen menerima prop `locale`. Client Component hanya menerima potongan teks yang dipakainya, supaya kamus tidak ikut ke browser.
 
 ## 4. TypeScript
 

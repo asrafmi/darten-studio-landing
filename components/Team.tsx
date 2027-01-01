@@ -1,13 +1,15 @@
 import Image from 'next/image';
-import { team } from '@/lib/content';
+import { content } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
 import { SectionHeading } from './SectionHeading';
 
-export function Team() {
+export function Team({ locale }: { locale: Locale }) {
+  const { team: t } = content[locale];
   return (
     <section id="tim" className="mx-auto max-w-[1344px] px-[clamp(16px,3.4vw,48px)] pt-[clamp(84px,10vw,150px)]">
-      <SectionHeading title="Dua orang." subtitle="Dari Darten." />
+      <SectionHeading {...t.heading} />
       <div className="grid grid-cols-2 gap-3 max-desk:grid-cols-[minmax(0,1fr)]">
-        {team.map((person) => (
+        {t.members.map((person) => (
           <div
             key={person.name}
             className={`flex flex-col gap-[22px] rounded-[clamp(24px,2.8vw,40px)] p-5 ${person.dark ? 'bg-ink text-white' : 'bg-white text-ink'}`}
@@ -18,7 +20,7 @@ export function Team() {
             >
               <Image
                 src={person.photo}
-                alt={`Foto ${person.name}`}
+                alt={`${t.photoAlt} ${person.name}`}
                 width={1500}
                 height={1000}
                 sizes="(max-width: 860px) 100vw, 50vw"
@@ -42,7 +44,7 @@ export function Team() {
                 href={person.portfolioUrl}
                 className="inline-flex min-h-11 items-center font-semibold text-inherit underline underline-offset-[5px] hover:text-inherit"
               >
-                Lihat portfolio
+                {t.portfolio}
               </a>
             </div>
           </div>
